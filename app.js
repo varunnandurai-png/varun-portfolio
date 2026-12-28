@@ -76,7 +76,7 @@ function setColorScheme(scheme) {
 function toggleColorScheme() {
   const next = getCurrentScheme() === "dark" ? "light" : "dark";
   setColorScheme(next);
-  showToast(next === "dark" ? "Switched to Dark mode" : "Switched to Crisp Light mode");
+  showToast(next === "dark" ? "Switched to Linear Dark mode" : "Switched to Editorial Light mode");
 }
 
 window.addEventListener("storage", (e) => {
