@@ -258,6 +258,7 @@ function renderBuilds() {
 
       const inspectBtn = el("button", "build-inspect", "Case Notes →");
       inspectBtn.type = "button";
+      inspectBtn.setAttribute("aria-label", `Inspect ${build.name} case notes`);
       inspectBtn.addEventListener("click", () => openDetailDrawer("build", build));
 
       actions.append(statusLabel, inspectBtn);
