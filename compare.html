@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="stone">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      const saved = localStorage.getItem("vn-color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved === "dark" ? "dark" : "light";
+    } catch {}
+  </script>
+  <title>Varun Nanduri — Senior Product Manager</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-size='14' font-weight='700'%3EVN%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Senior Product Manager across Financial Services, Digital Commerce, and AI-Agent-Driven Delivery. JPMorganChase, Walmart Global Tech, Deloitte.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Varun Nanduri — Senior Product Manager">
+  <meta property="og:description" content="11+ years across product, analytics, and consulting (~6 years direct PO/PM at JPMorganChase &amp; Walmart). Financial services, digital commerce, and AI-agent-driven delivery.">
+  <meta property="og:image" content="https://varunnandurai-png.github.io/varun-portfolio/assets/varun-portrait.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Varun Nanduri — Senior Product Manager">
+  <meta name="twitter:description" content="Senior Product Manager · Financial Services, Digital Commerce &amp; AI-Agent-Driven Delivery.">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/carlito-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/carlito-latin-700-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./compare.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="compare-bar" role="region" aria-label="Color combination preview switcher">
+    <div class="container compare-bar-inner">
+      <div class="compare-meta">
+        <span class="compare-label">Compare Color Directions</span>
+        <span class="compare-desc" id="compare-desc">Option 1 — Apple / Linear Editorial Stone (soft #F5F5F7 cards, ink CTAs, subtle cobalt cues)</span>
+      </div>
+      <div class="compare-pills" role="group" aria-label="Select palette option">
+        <button type="button" class="compare-btn is-active" data-set-palette="stone">1 · Editorial Stone</button>
+        <button type="button" class="compare-btn" data-set-palette="linear-dark">2 · Linear Dark</button>
+        <button type="button" class="compare-btn" data-set-palette="fintech">3 · Fintech Executive</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Zone 1: Minimal Sticky Topbar (Linear Pattern) -->
+  <header class="topbar">
+    <div class="topbar-inner container">
+      <a href="#top" class="brand" aria-label="Varun Nanduri Home">
+        <span class="brand-mark" aria-hidden="true">VN</span>
+        <span class="brand-name">Varun Nanduri</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#builds">Builds</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-ghost btn-cmdk" id="open-cmdk" aria-label="Open quick jump command palette (Command K)">
+          <span class="cmdk-label">Search</span>
+          <kbd aria-hidden="true">⌘K</kbd>
+        </button>
+
+        <button type="button" class="btn-icon" id="theme-toggle" aria-label="Toggle color theme">
+          <span class="theme-label-dark" aria-hidden="true">☾ <span class="theme-text">Dark</span></span>
+          <span class="theme-label-light" aria-hidden="true">☀ <span class="theme-text">Light</span></span>
+        </button>
+
+        <a class="btn-primary btn-sm" href="./assets/Varun_Nanduri_AI_Product_Manager.pdf" download="Varun_Nanduri_AI_Product_Manager.pdf">
+          Resume PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Zone 2: Editorial Hero + Instant Utility & Metric Ledger (Apple + Wise Pattern) -->
+    <section id="top" class="hero container" aria-labelledby="hero-heading">
+      <div class="hero-header">
+        <div class="hero-copy">
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 id="hero-heading" class="hero-title"></h1>
+          <p class="hero-sub" id="hero-sub"></p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" id="hero-resume-btn" href="./assets/Varun_Nanduri_AI_Product_Manager.pdf" download="Varun_Nanduri_AI_Product_Manager.pdf">
+              Download Resume (PDF)
+            </a>
+            <button type="button" class="btn-secondary" id="copy-email-btn">
+              <span id="copy-email-text">Copy Email</span>
+            </button>
+            <a class="btn-ghost-link" href="https://www.linkedin.com/in/nanduri-varun" target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-portrait-wrap">
+          <img
+            src="./assets/varun-portrait.png"
+            alt="Portrait of Varun Nanduri"
+            class="hero-portrait"
+            width="132"
+            height="132"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </figure>
+      </div>
+
+      <div class="metric-ledger" id="metric-ledger" aria-label="Career impact highlights"></div>
+    </section>
+
+    <!-- Zone 3: Interactive Lens & Domain Filter Bar (Wise Transparency + Linear Speed) -->
+    <section class="lens-section container" aria-label="Filter experience and reading depth">
+      <div class="lens-bar">
+        <div class="filter-group" role="group" aria-label="Filter by domain focus" id="domain-filters"></div>
+
+        <div class="depth-toggle" role="group" aria-label="Reading depth">
+          <button type="button" class="depth-btn is-active" data-depth="brief" aria-pressed="true">
+            30-Sec Brief
+          </button>
+          <button type="button" class="depth-btn" data-depth="full" aria-pressed="false">
+            Full Story
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 4: Career Timeline (Linear Issue-Row Discipline) -->
+    <section id="experience" class="section container" aria-labelledby="experience-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="experience-heading" class="section-title">Experience</h2>
+          <p class="section-desc">Click any role for full context, product decisions, and verified outcomes—without leaving your scroll position.</p>
+        </div>
+        <span class="count-pill tabular-nums" id="experience-count"></span>
+      </div>
+
+      <div class="timeline-list" id="experience-list"></div>
+    </section>
+
+    <!-- Zone 5: Selected Builds (Proof of Work) -->
+    <section id="builds" class="section container" aria-labelledby="builds-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="builds-heading" class="section-title">Selected Builds</h2>
+          <p class="section-desc">Personal AI products built outside work—AI Fieldnotes and Vidita.</p>
+        </div>
+        <span class="count-pill tabular-nums" id="builds-count"></span>
+      </div>
+
+      <div class="bento-grid" id="builds-grid"></div>
+    </section>
+
+    <!-- Zone 6: Capabilities & Education -->
+    <section id="capabilities" class="section container" aria-labelledby="capabilities-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="capabilities-heading" class="section-title">Capabilities &amp; Foundations</h2>
+          <p class="section-desc">Core product craft, analytical stack, and academic credentials.</p>
+        </div>
+      </div>
+
+      <div class="cap-grid" id="capabilities-grid"></div>
+
+      <div class="edu-block">
+        <h3 class="edu-title">Education &amp; Certifications</h3>
+        <div class="edu-list" id="education-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Zone 7: Footer / Direct Contact -->
+  <footer id="contact" class="footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <h2 class="footer-heading">Let’s connect</h2>
+        <p class="footer-sub">Open to Senior / AI Product Management roles across fintech, digital commerce, and agentic platforms.</p>
+        <p class="footer-meta tabular-nums">Hyderabad, India · +91 99086 54906 · varun.nanduri495@gmail.com</p>
+      </div>
+
+      <div class="footer-actions">
+        <button type="button" class="btn-primary" id="footer-copy-email">Copy Email</button>
+        <a class="btn-secondary" href="./assets/Varun_Nanduri_AI_Product_Manager.pdf" download="Varun_Nanduri_AI_Product_Manager.pdf">Resume PDF</a>
+        <button type="button" class="btn-ghost" id="print-resume-btn">Print View</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-Ejecting Deep Dive Drawer (<dialog> top-layer modal) -->
+  <dialog id="detail-drawer" class="drawer-dialog" closedby="any" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <div>
+          <p class="drawer-eyebrow tabular-nums" id="drawer-eyebrow"></p>
+          <h2 id="drawer-title" class="drawer-title"></h2>
+          <p class="drawer-subtitle" id="drawer-subtitle"></p>
+        </div>
+        <button type="button" class="btn-icon drawer-close" id="drawer-close" aria-label="Close detail panel">
+          ✕
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+
+      <div class="drawer-footer">
+        <span class="drawer-hint"><kbd>Esc</kbd> or click outside to return</span>
+        <div class="drawer-footer-actions" id="drawer-footer-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Linear-Style Command Palette (<dialog> top-layer modal) -->
+  <dialog id="cmdk-dialog" class="cmdk-dialog" closedby="any" aria-label="Quick jump command palette">
+    <div class="cmdk-box">
+      <div class="cmdk-input-wrap">
+        <span class="cmdk-icon" aria-hidden="true">⌘</span>
+        <input
+          type="text"
+          id="cmdk-input"
+          class="cmdk-input"
+          placeholder="Jump to role, project, or action (e.g. JPMorgan, Walmart, Resume, Dark)..."
+          autocomplete="off"
+          aria-label="Search roles, builds, and actions"
+        >
+        <kbd class="cmdk-esc">ESC</kbd>
+      </div>
+      <div class="cmdk-results" id="cmdk-results" role="listbox" aria-label="Command palette results"></div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Live Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+
+  <script>
+    (() => {
+      const descriptions = {
+        "stone": "Option 1 — Apple / Linear Editorial Stone (soft #F5F5F7 cards, ink CTAs, subtle cobalt cues)",
+        "linear-dark": "Option 2 — Full Linear Precision Dark (obsidian canvas, crisp white CTAs, subtle indigo cues)",
+        "fintech": "Option 3 — Fintech Executive (warm ivory canvas, forest emerald metrics, charcoal footer)"
+      };
+      const buttons = Array.from(document.querySelectorAll("[data-set-palette]"));
+      const descEl = document.getElementById("compare-desc");
+      function applyPalette(key) {
+        const p = descriptions[key] ? key : "stone";
+        document.documentElement.setAttribute("data-palette", p);
+        const meta = document.querySelector("meta[name=color-scheme]");
+        if (meta) meta.content = p === "linear-dark" ? "dark" : "light";
+        if (descEl) descEl.textContent = descriptions[p];
+        buttons.forEach(b => {
+          const active = b.dataset.setPalette === p;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+      }
+      buttons.forEach(b => b.addEventListener("click", () => applyPalette(b.dataset.setPalette)));
+      const q = new URLSearchParams(location.search).get("option");
+      if (q === "1") applyPalette("stone");
+      if (q === "2") applyPalette("linear-dark");
+      if (q === "3") applyPalette("fintech");
+    })();
+  </script>
+
+</body>
+</html>
