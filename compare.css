@@ -65,14 +65,17 @@
   border-color: #ffffff;
 }
 
-/* Push sticky portfolio topbar neatly below compare bar */
+/* Push sticky portfolio topbar neatly below compare bar on desktop */
 .topbar {
   top: 56px;
 }
 
 @media (max-width: 760px) {
+  .compare-bar {
+    position: static;
+  }
   .topbar {
-    top: 94px;
+    top: 0;
   }
 }
 
