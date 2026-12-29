@@ -1,10 +1,10 @@
 export const PROFILE = {
   name: "Varun Nanduri",
   monogram: "VN",
-  eyebrow: "Senior Product Manager · Hyderabad, India · PSPO I",
-  headline: "Shipping high-trust financial, commerce, and AI-assisted systems.",
+  eyebrow: "Senior Product Associate, JPMorganChase · Hyderabad, India · PSPO I",
+  headline: "I build products for banking and retail at scale, and ship AI tools of my own.",
   subheadline:
-    "11+ years across product, analytics, and consulting—including ~6 years of direct product ownership at JPMorganChase and Walmart. Focused on low-friction customer journeys, operational scale, and agent-driven SDLC delivery.",
+    "11+ years across product, analytics and consulting, including 5+ years of product ownership at JPMorganChase and Walmart. I use AI agents across delivery, with human review of their output.",
   email: "varun.nanduri495@gmail.com",
   phone: "+91 99086 54906",
   location: "Hyderabad, India",
@@ -21,7 +21,7 @@ export const PROFILE = {
     {
       value: "11+ yrs",
       label: "Total Experience",
-      detail: "~6 yrs direct PO/PM at JPMorganChase & Walmart"
+      detail: "5+ yrs product ownership at JPMorganChase & Walmart"
     },
     {
       value: "16,000 ATMs",
@@ -74,7 +74,7 @@ export const PROFILE = {
             bullets: [
               "Own roadmap and backlog for an ATM auto-ticketing and reporting platform covering 16,000 ATMs and 1M+ daily device messages.",
               "Embedded AI agents (Claude, ChatGPT) inside Agile sprints across discovery, documentation, user stories, test cases, and defect debugging with structured human review—cutting discovery from ~30 days to 2–2.5 weeks.",
-              "Driving product architecture input for modernizing Event Processing and Fault Assessment so Fault Assessment listens to ATM messages and raises tickets directly.",
+              "Contributed product input to modernising how ATM faults are detected and ticketed.",
               "Prioritize production incidents and vulnerability remediation alongside engineering."
             ]
           },
@@ -106,11 +106,11 @@ export const PROFILE = {
       impactBadge: "$250M+ GMV · -2.5+ min wait",
       domains: ["Digital Commerce", "0→1 & Growth", "Fintech & Banking"],
       briefSummary:
-        "Promoted from APM to Senior PM in Online Pickup & Delivery; owned customer & fulfilment features supporting $250M+ annual GMV across 4 Scrum teams while keeping US return fraud losses under $10M.",
+        "Promoted from APM to Senior PM in Online Pickup & Delivery; owned customer & fulfilment features supporting $250M+ annual GMV across 4 Scrum teams, and helped meet the team goal of keeping annual fraud and abuse return losses at US stores under $10M.",
       highlights: [
         "Owned mobile-first customer & fulfilment roadmap supporting $250M+ annual GMV across 4 Scrum teams (3 OPD, 1 Returns).",
         "Scoped Store Check-in MVP around customer/driver wait-time calculation, cutting average wait time by at least 2.5 minutes.",
-        "Applied real-time transactional & return guardrails with risk/anti-fraud teams, keeping US store fraud/abuse losses under $10M/yr.",
+        "Helped meet the team goal of keeping annual fraud and abuse return losses at US stores under $10M, applying transactional and return guardrails with risk and anti-fraud teams.",
         "Built Tableau & Looker product-performance dashboards with data engineering (Spot Award recipient)."
       ],
       drawer: {
@@ -119,9 +119,17 @@ export const PROFILE = {
           "Owned end-to-end mobile-first pickup, substitution, subscription, and risk-guardrail capabilities at Walmart scale, earning promotion to Senior PM in May 2024.",
         tracks: [
           {
+            title: "Case study · Store check-in: shipping the smaller version first",
+            bullets: [
+              "Problem: customers and drivers were waiting too long at pickup.",
+              "Decision: build the MVP around wait-time calculation only.",
+              "Trade-off: route and pickup optimisation had to wait.",
+              "Result: average wait fell by at least 2.5 minutes."
+            ]
+          },
+          {
             title: "Fulfilment Speed, Capacity & Customer Experience",
             bullets: [
-              "Scoped the Store Check-in MVP strictly around customer and driver wait-time calculation (deliberately deferring route/pickup optimization to ship faster), cutting average wait time by 2.5+ minutes.",
               "Delivered wait-time tracking feeding hourly order-capacity planning from order volumes, pickup times, and peak demand.",
               "Automated order-substitution logic and improved the subscriptions experience to reduce delivery friction.",
               "Supplied product data to Data Science teams for ML models and validated metrics with data and operations."
@@ -131,7 +139,7 @@ export const PROFILE = {
             title: "Risk Guardrails, AI Ops & Analytics",
             bullets: [
               "Productized real-time transactional guardrails and escalation rules with risk and anti-fraud teams, reducing platform leakage.",
-              "Applied return guardrails with Returns product teams, helping hold annual fraud and abuse return losses at US Walmart stores under $10M.",
+              "Applied return guardrails with Returns product teams, helping meet the team goal of keeping annual fraud and abuse return losses at US stores under $10M.",
               "Defined requirements for AI tools flagging abusive or irrational customer language on support calls into leadership monitoring reports.",
               "Built Tableau and Looker product-performance dashboards; received a Spot Award."
             ]
@@ -140,8 +148,8 @@ export const PROFILE = {
         outcomes: [
           { label: "Annual GMV Supported", value: "$250M+" },
           { label: "Check-in Wait Reduction", value: "≥ 2.5 min" },
-          { label: "Return Fraud Cap", value: "< $10M / yr" },
-          { label: "Scrum Teams Led", value: "4 teams" }
+          { label: "Team Goal: Return Losses", value: "< $10M / yr" },
+          { label: "Scrum Teams Supported", value: "4 teams" }
         ]
       }
     },
@@ -228,7 +236,7 @@ export const PROFILE = {
       impactBadge: "0→1 Automation · IRS/CRA",
       domains: ["Fintech & Banking", "0→1 & Growth"],
       briefSummary:
-        "Conceived and built a secure document-upload prototype passing extracted client data into enterprise tax software, eliminating manual re-entry for cross-border IRS/CRA filings.",
+        "Conceived and built a secure document-upload prototype passing extracted client data into enterprise tax software, reducing manual re-entry for cross-border IRS/CRA filings.",
       highlights: [
         "Built a secure document-upload prototype automating client data entry into enterprise tax software.",
         "Conducted client discovery (surveys, interviews), workflow modeling, and quality reviews to reduce missed tax-benefit errors.",
@@ -237,7 +245,7 @@ export const PROFILE = {
       drawer: {
         subtitle: "Cross-border tax operations, client discovery, and internal workflow automation",
         context:
-          "Combined high-precision regulatory execution (IRS & CRA) with early product-building instincts to eliminate repetitive manual filing work.",
+          "Combined high-precision regulatory execution (IRS & CRA) with early product-building instincts to reduce repetitive manual filing work.",
         tracks: [
           {
             title: "Automation Prototype & Compliance Execution",
@@ -298,29 +306,29 @@ export const PROFILE = {
       id: "ai-fieldnotes",
       name: "AI Fieldnotes",
       year: "2026",
-      status: "Deployed",
-      tag: "AI News Collector · Live Portal",
+      status: "Live",
+      tag: "Public AI News Reader",
       domains: ["AI & Agentic SDLC", "0→1 & Growth"],
       summary:
-        "Deployed mobile-friendly personal AI news portal that collects curated AI news twice a day from approved publications, built on TypeScript, Cloudflare Workers, D1, and GitHub Actions.",
+        "A public AI news reader that updates twice a day. I wrote the PRD, source policy and acceptance criteria, and directed AI coding agents through design, build and testing.",
       stack: ["TypeScript", "Cloudflare Workers", "D1", "GitHub Actions"],
       drawer: {
-        subtitle: "Personal AI news collector taken from approved UI design and PRD to deployment",
+        subtitle: "A public AI news reader that updates twice a day",
         context:
-          "Built outside work to own the full 0→1 product lifecycle—approved UI design, phased product scope, source curation policy, and agent-directed implementation.",
+          "I wrote the PRD, source policy and acceptance criteria, and directed AI coding agents through design, build and testing.",
         tracks: [
           {
-            title: "Product & Architecture Highlights",
+            title: "Product Decisions & Evidence",
             bullets: [
-              "Authored the PRD, phased product scope, approved publication source policy, and acceptance criteria.",
-              "Directed AI coding agents through UI design, build, and automated testing.",
-              "Runs automated twice-daily collection on Cloudflare Workers, D1, and GitHub Actions with a mobile-first reading experience."
+              "Changed course on evidence: the first version needed a sign-in. I made reading public and kept saved stories and admin tools private.",
+              "Tested against written criteria: 94 of 106 acceptance checks passed, none failed and 12 were untested (9 November 2026).",
+              "Built to run unattended: scheduled collection, failure alerts and 30-day clean-up."
             ]
           }
         ],
         outcomes: [
           { label: "Collection Cadence", value: "2× daily" },
-          { label: "Stack", value: "Workers + D1" }
+          { label: "Acceptance Checks (12 untested)", value: "94 / 106 passed" }
         ]
       }
     },
@@ -328,28 +336,30 @@ export const PROFILE = {
       id: "vidita",
       name: "Vidita",
       year: "2026",
-      status: "Work in progress",
+      status: "In progress",
       tag: "Current Build · AI Prototyping",
       domains: ["AI & Agentic SDLC", "0→1 & Growth"],
       summary:
-        "Turns requirements or a business problem into a checked, verified prototype directly inside AI coding tools.",
-      stack: ["Product Specs → Prototype", "AI Coding Workflows", "Verification"],
+        "Designed to turn a business problem into a working, checked prototype, for people who aren't engineers. In progress.",
+      stack: ["Builder + Validator Agents", "Acceptance Criteria", "Superpowers"],
       drawer: {
-        subtitle: "Active 0→1 build bridging product requirements and verified prototypes",
+        subtitle: "Designed to turn a business problem into a working, checked prototype",
         context:
-          "Currently in active development—focused on reducing the gap between structured product/business requirements and working, verified software prototypes inside AI coding workflows.",
+          "For people who aren't engineers. In progress.",
         tracks: [
           {
-            title: "Core Product Focus",
+            title: "Product Decisions",
             bullets: [
-              "Converts raw business problems or PRDs into structured prototype builds directly inside AI coding tools.",
-              "Emphasizes checked, verified prototype output rather than unvalidated code generation."
+              "Asks before it builds: it flags vague or contradictory requests, and the user makes the final call.",
+              "Separates building from checking: one AI agent builds each story, another tests it against the acceptance criteria, and I approve it.",
+              "Reuses what exists: it builds on the open-source Superpowers kit, so the work goes into what's different.",
+              "Planned: a requirement-by-requirement report and a budget guard."
             ]
           }
         ],
         outcomes: [
-          { label: "Stage", value: "Active WIP" },
-          { label: "Workflow", value: "Problem → Checked Prototype" }
+          { label: "Stage", value: "In progress" },
+          { label: "Workflow", value: "Build → Check → Approve" }
         ]
       }
     }

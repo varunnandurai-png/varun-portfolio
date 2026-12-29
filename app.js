@@ -1,4 +1,4 @@
-import { PROFILE } from "./data/profile.js";
+import { PROFILE } from "./data/profile.js?v=3";
 
 const state = {
   activeDomain: "All",
