@@ -1,4 +1,4 @@
-import { PROFILE } from "./data/profile.js?v=3";
+import { PROFILE } from "./data/profile.js?v=4";
 
 const state = {
   activeDomain: "All",
@@ -17,7 +17,6 @@ const els = {
   experienceList: document.getElementById("experience-list"),
   experienceCount: document.getElementById("experience-count"),
   buildsGrid: document.getElementById("builds-grid"),
-  buildsCount: document.getElementById("builds-count"),
   capabilitiesGrid: document.getElementById("capabilities-grid"),
   educationList: document.getElementById("education-list"),
   themeToggle: document.getElementById("theme-toggle"),
@@ -76,7 +75,7 @@ function setColorScheme(scheme) {
 function toggleColorScheme() {
   const next = getCurrentScheme() === "dark" ? "light" : "dark";
   setColorScheme(next);
-  showToast(next === "dark" ? "Switched to Linear Dark mode" : "Switched to Editorial Light mode");
+  showToast(next === "dark" ? "Dark theme on" : "Light theme on");
 }
 
 window.addEventListener("storage", (e) => {
@@ -134,11 +133,102 @@ function renderDomainFilters() {
         state.activeDomain = domain;
         renderDomainFilters();
         renderExperience();
-        renderBuilds();
       });
       return btn;
     })
   );
+}
+
+// Small charts and diagrams. Every value comes from the copy in profile.js.
+function rangeRow(label, from, to, max, valueText, isAfter) {
+  const row = el("div", `range-row${isAfter ? " is-after" : ""}`);
+  const track = el("span", "range-track");
+  const bar = el("span", "range-bar");
+  bar.style.left = `${(from / max) * 100}%`;
+  bar.style.width = `${((to - from) / max) * 100}%`;
+  track.append(bar);
+  row.append(el("span", "range-label", label), track, el("span", "range-value tabular-nums", valueText));
+  return row;
+}
+
+function figure(title, ...children) {
+  const fig = el("div", "role-figure");
+  fig.append(el("p", "figure-title", title), ...children);
+  return fig;
+}
+
+const ROLE_VISUALS = {
+  jpmorgan: () => [
+    figure(
+      "Loan application conversion",
+      rangeRow("Before", 2, 3, 8, "2–3%"),
+      rangeRow("After", 5, 7, 8, "5–7%", true)
+    ),
+    figure(
+      "Time to finish product discovery",
+      rangeRow("Before", 0, 30, 32, "~30 days"),
+      rangeRow("After", 0, 17.5, 32, "2–2.5 weeks", true)
+    )
+  ],
+  walmart: () => {
+    const scope = el("div", "scope-split");
+    const kept = el("div", "scope-in");
+    kept.append(el("span", "scope-label", "Built first"), el("span", "scope-item", "Wait-time calculation"));
+    const cut = el("div", "scope-out");
+    cut.append(el("span", "scope-label", "Left for later"), el("span", "scope-item", "Route and pickup optimisation"));
+    scope.append(kept, cut);
+    const result = el("p", "scope-result");
+    result.append(el("strong", "tabular-nums", "2.5+ min"), document.createTextNode(" off the average wait"));
+    return [figure("Store check-in: what went into the first version", scope, result)];
+  }
+};
+
+function highlightList(role) {
+  const ul = el("ul", "role-highlights");
+  role.highlights.forEach((h) => ul.append(el("li", "", h)));
+  return ul;
+}
+
+function renderLeadRole(role) {
+  const card = el("article", "lead-role");
+  card.id = `role-${role.id}`;
+  const copy = el("div", "lead-copy");
+  copy.append(
+    el("h3", "lead-company", role.company),
+    el("p", "lead-position", role.role),
+    el("p", "lead-meta tabular-nums", `${role.period}, ${role.location}`),
+    el("p", "role-summary", role.briefSummary)
+  );
+  if (state.depth === "full") copy.append(highlightList(role));
+  const btn = el("button", "btn-secondary btn-sm", "View details");
+  btn.type = "button";
+  btn.setAttribute("aria-label", `View details: ${role.company}, ${role.role}`);
+  btn.addEventListener("click", () => openDetailDrawer("role", role));
+  copy.append(btn);
+  const visual = el("div", "lead-visual");
+  visual.append(...(ROLE_VISUALS[role.id]?.() ?? []));
+  card.append(copy, visual);
+  return card;
+}
+
+function renderCompactRole(role) {
+  const wrapper = el("article", "role-row");
+  wrapper.id = `role-${role.id}`;
+  const btn = el("button", "role-trigger");
+  btn.type = "button";
+  btn.setAttribute("aria-label", `View details: ${role.company}, ${role.role}, ${role.period}`);
+  const who = el("span", "compact-who");
+  who.append(el("span", "role-company", role.company), el("span", "role-position", role.role));
+  btn.append(
+    el("span", "role-period tabular-nums", role.period),
+    who,
+    el("span", "compact-line", role.oneLine),
+    el("span", "inspect-cue", "View details")
+  );
+  btn.addEventListener("click", () => openDetailDrawer("role", role));
+  wrapper.append(btn);
+  if (state.depth === "full") wrapper.append(highlightList(role));
+  return wrapper;
 }
 
 function renderExperience() {
@@ -147,122 +237,63 @@ function renderExperience() {
       ? PROFILE.experience
       : PROFILE.experience.filter((item) => item.domains.includes(state.activeDomain));
 
-  els.experienceCount.textContent = `${filtered.length} ${filtered.length === 1 ? "role" : "roles"}`;
+  els.experienceCount.textContent = `${filtered.length} ${filtered.length === 1 ? "role" : "roles"} shown`;
 
-  if (!filtered.length) {
-    els.experienceList.replaceChildren(
-      el("div", "empty-state", "No roles match this filter.")
-    );
-    return;
+  const lead = filtered.filter((r) => r.lead).map(renderLeadRole);
+  const rest = filtered.filter((r) => !r.lead);
+  const nodes = [...lead];
+  if (rest.length) {
+    const list = el("div", "timeline-list");
+    list.append(...rest.map(renderCompactRole));
+    nodes.push(list);
   }
-
-  els.experienceList.replaceChildren(
-    ...filtered.map((role) => {
-      const wrapper = el("article", "role-row");
-      wrapper.id = `role-${role.id}`;
-
-      const btn = el("button", "role-trigger");
-      btn.type = "button";
-      btn.setAttribute("aria-label", `Inspect ${role.company} — ${role.role}`);
-
-      const metaCol = el("div", "role-meta-col");
-      metaCol.append(
-        el("span", "role-period tabular-nums", role.period),
-        el("span", "role-location", role.location)
-      );
-
-      const mainCol = el("div", "role-main-col");
-      const titleLine = el("div", "role-title-line");
-      titleLine.append(
-        el("span", "role-company", role.company),
-        el("span", "role-position", role.role)
-      );
-      mainCol.append(titleLine);
-
-      if (state.depth === "brief") {
-        mainCol.append(el("p", "role-summary", role.briefSummary));
-      } else {
-        mainCol.append(el("p", "role-summary", role.briefSummary));
-        const ul = el("ul", "role-highlights");
-        role.highlights.forEach((h) => ul.append(el("li", "", h)));
-        mainCol.append(ul);
-      }
-
-      const tagRow = el("div", "tag-row");
-      role.domains.forEach((d) => tagRow.append(el("span", "domain-tag", d)));
-      mainCol.append(tagRow);
-
-      const rightCol = el("div", "role-right-col");
-      rightCol.append(
-        el("span", "impact-badge tabular-nums", role.impactBadge),
-        el("span", "inspect-cue", "Inspect →")
-      );
-
-      btn.append(metaCol, mainCol, rightCol);
-      btn.addEventListener("click", () => openDetailDrawer("role", role));
-      wrapper.append(btn);
-      return wrapper;
-    })
-  );
+  els.experienceList.replaceChildren(...nodes);
 }
 
+function fieldnotesVisual() {
+  const fig = el("figure", "project-visual project-shot");
+  const img = document.createElement("img");
+  img.src = "./assets/ai-fieldnotes.png";
+  img.alt = "AI Fieldnotes home screen with search, news outlet and topic filters";
+  img.width = 1184;
+  img.height = 550;
+  img.loading = "lazy";
+  fig.append(img);
+  return fig;
+}
+
+function viditaVisual() {
+  const fig = el("figure", "project-visual project-flow");
+  const steps = el("ol", "flow-steps");
+  [
+    ["Build", "One AI agent builds the story"],
+    ["Check", "Another agent tests it against the acceptance criteria"],
+    ["Approve", "I make the final call"]
+  ].forEach(([name, text]) => {
+    const li = el("li", "flow-step");
+    li.append(el("span", "flow-name", name), el("span", "flow-text", text));
+    steps.append(li);
+  });
+  fig.append(steps, el("figcaption", "flow-return", "If the check fails, it goes back to Build"));
+  return fig;
+}
+
+const PROJECT_VISUALS = { "ai-fieldnotes": fieldnotesVisual, vidita: viditaVisual };
+
 function renderBuilds() {
-  const filtered =
-    state.activeDomain === "All"
-      ? PROFILE.builds
-      : PROFILE.builds.filter((b) => b.domains.includes(state.activeDomain));
-
-  els.buildsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
-
-  if (!filtered.length) {
-    const empty = el("div", "empty-state");
-    empty.append(
-      el("span", "", `No personal builds tagged under "${state.activeDomain}". `),
-    );
-    const resetBtn = el("button", "btn-secondary btn-sm", "Show all");
-    resetBtn.type = "button";
-    resetBtn.style.marginLeft = "8px";
-    resetBtn.addEventListener("click", () => {
-      state.activeDomain = "All";
-      renderDomainFilters();
-      renderExperience();
-      renderBuilds();
-    });
-    empty.append(resetBtn);
-    els.buildsGrid.replaceChildren(empty);
-    return;
-  }
-
   els.buildsGrid.replaceChildren(
-    ...filtered.map((build) => {
-      const card = el("article", "build-card");
+    ...PROFILE.builds.map((build) => {
+      const card = el("article", "project");
       card.id = `build-${build.id}`;
-
-      const content = el("div");
-      const top = el("div", "build-top");
-      top.append(
-        el("span", "build-tag", build.tag),
-        el("span", "build-year tabular-nums", build.year)
-      );
-
-      const name = el("h3", "build-name", build.name);
-      const summary = el("p", "build-summary", build.summary);
-
-      const tagRow = el("div", "tag-row");
-      build.stack.forEach((s) => tagRow.append(el("span", "domain-tag", s)));
-
-      content.append(top, name, summary, tagRow);
-
-      const actions = el("div", "build-actions");
-      const statusLabel = el("span", "build-status", build.status || "Shipped");
-
-      const inspectBtn = el("button", "build-inspect", "Case Notes →");
-      inspectBtn.type = "button";
-      inspectBtn.setAttribute("aria-label", `Inspect ${build.name} case notes`);
-      inspectBtn.addEventListener("click", () => openDetailDrawer("build", build));
-
-      actions.append(statusLabel, inspectBtn);
-      card.append(content, actions);
+      const copy = el("div", "project-copy");
+      const top = el("div", "project-top");
+      top.append(el("h3", "project-name", build.name), el("span", "build-status", build.status));
+      const btn = el("button", "btn-secondary btn-sm", "View details");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `View details: ${build.name}`);
+      btn.addEventListener("click", () => openDetailDrawer("build", build));
+      copy.append(top, el("p", "build-summary", build.summary), el("p", "project-stack", build.stack.join(", ")), btn);
+      card.append(copy, PROJECT_VISUALS[build.id]());
       return card;
     })
   );
@@ -382,7 +413,7 @@ function buildCommandList(query) {
       run: () => copyEmail()
     },
     {
-      label: `Switch to ${getCurrentScheme() === "dark" ? "Crisp Light" : "Dark"} Theme`,
+      label: `Switch to ${getCurrentScheme() === "dark" ? "Light" : "Dark"} Theme`,
       kind: "Theme",
       run: () => toggleColorScheme()
     },
@@ -471,6 +502,17 @@ function bindEvents() {
   attachBackdropLightDismiss(els.cmdkDialog);
 
   els.openCmdkBtn.addEventListener("click", openCmdk);
+
+  const menu = document.getElementById("mobile-menu");
+  const menuBtn = document.getElementById("menu-btn");
+  menu.addEventListener("toggle", (e) => {
+    menuBtn.textContent = e.newState === "open" ? "Close" : "Menu";
+  });
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => menu.hidePopover?.()));
+  document.getElementById("menu-search").addEventListener("click", () => {
+    menu.hidePopover?.();
+    openCmdk();
+  });
   els.cmdkInput.addEventListener("input", () => {
     state.cmdkIndex = 0;
     renderCmdkResults();

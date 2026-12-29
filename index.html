@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="Senior Product Associate, JPMorganChase · Financial Services, Digital Commerce &amp; AI-Agent-Driven Delivery.">
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/carlito-latin-400-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/carlito-latin-700-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=2">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -36,8 +36,8 @@
       </a>
 
       <nav class="topbar-nav" aria-label="Primary">
+        <a href="#builds">Projects</a>
         <a href="#experience">Experience</a>
-        <a href="#builds">Builds</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -56,6 +56,15 @@
         <a class="btn-primary btn-sm" href="./assets/Varun_Nanduri_AI_Product_Manager.pdf" download="Varun_Nanduri_AI_Product_Manager.pdf">
           Resume PDF
         </a>
+
+        <button type="button" class="btn-icon btn-menu" id="menu-btn" popovertarget="mobile-menu">Menu</button>
+        <nav id="mobile-menu" class="mobile-menu" popover aria-label="Sections">
+          <a href="#builds">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#contact">Contact</a>
+          <button type="button" id="menu-search">Search</button>
+        </nav>
       </div>
     </div>
   </header>
@@ -98,8 +107,30 @@
       <div class="metric-ledger" id="metric-ledger" aria-label="Career impact highlights"></div>
     </section>
 
+    <!-- Zone 5: Selected Builds (Proof of Work) -->
+    <section id="builds" class="section container" aria-labelledby="builds-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="builds-heading" class="section-title">Projects</h2>
+          <p class="section-desc">AI products I build outside work.</p>
+        </div>
+      </div>
+
+      <div class="project-list" id="builds-grid"></div>
+    </section>
+
+    <!-- Zone 4: Career Timeline (Linear Issue-Row Discipline) -->
+    <section id="experience" class="section container" aria-labelledby="experience-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="experience-heading" class="section-title">Experience</h2>
+          <p class="section-desc">Open any role for the context, decisions and results.</p>
+        </div>
+        <span class="visually-hidden" role="status" id="experience-count"></span>
+      </div>
+
     <!-- Zone 3: Interactive Lens & Domain Filter Bar (Wise Transparency + Linear Speed) -->
-    <section class="lens-section container" aria-label="Filter experience and reading depth">
+    <div class="lens-section">
       <div class="lens-bar">
         <div class="filter-group" role="group" aria-label="Filter by domain focus" id="domain-filters"></div>
 
@@ -112,32 +143,9 @@
           </button>
         </div>
       </div>
-    </section>
-
-    <!-- Zone 4: Career Timeline (Linear Issue-Row Discipline) -->
-    <section id="experience" class="section container" aria-labelledby="experience-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="experience-heading" class="section-title">Experience</h2>
-          <p class="section-desc">Click any role for full context, product decisions, and verified outcomes—without leaving your scroll position.</p>
-        </div>
-        <span class="count-pill tabular-nums" id="experience-count"></span>
-      </div>
+    </div>
 
       <div class="timeline-list" id="experience-list"></div>
-    </section>
-
-    <!-- Zone 5: Selected Builds (Proof of Work) -->
-    <section id="builds" class="section container" aria-labelledby="builds-heading">
-      <div class="section-head">
-        <div>
-          <h2 id="builds-heading" class="section-title">Selected Builds</h2>
-          <p class="section-desc">Personal AI products built outside work—AI Fieldnotes and Vidita.</p>
-        </div>
-        <span class="count-pill tabular-nums" id="builds-count"></span>
-      </div>
-
-      <div class="bento-grid" id="builds-grid"></div>
     </section>
 
     <!-- Zone 6: Capabilities & Education -->
@@ -220,6 +228,6 @@
   <!-- Accessible Live Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script type="module" src="./app.js?v=3"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>

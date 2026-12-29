@@ -49,6 +49,7 @@ export const PROFILE = {
   experience: [
     {
       id: "jpmorgan",
+      lead: true,
       period: "Jun 2024 — Present",
       duration: "Current",
       company: "JPMorganChase",
@@ -98,6 +99,7 @@ export const PROFILE = {
     },
     {
       id: "walmart",
+      lead: true,
       period: "Jul 2021 — Jun 2024",
       duration: "3 yrs",
       company: "Walmart Global Tech India",
@@ -155,6 +157,7 @@ export const PROFILE = {
     },
     {
       id: "ness",
+      oneLine: "Proxy product owner for one Scrum team; earned a Spot Award.",
       period: "Aug 2020 — Apr 2021",
       duration: "9 mos",
       company: "Ness Digital Engineering",
@@ -192,6 +195,7 @@ export const PROFILE = {
     },
     {
       id: "taiger",
+      oneLine: "Built document text-extraction and named-entity models in Python.",
       period: "Feb 2020 — Aug 2020",
       duration: "7 mos",
       company: "TAIGER / Advantage One",
@@ -228,6 +232,7 @@ export const PROFILE = {
     },
     {
       id: "deloitte",
+      oneLine: "Built a document-upload prototype that reduced manual re-entry.",
       period: "Feb 2017 — Jan 2020",
       duration: "3 yrs",
       company: "Deloitte",
@@ -265,6 +270,7 @@ export const PROFILE = {
     },
     {
       id: "fourclover",
+      oneLine: "Pricing models and reporting that supported 50+ unit sales.",
       period: "Nov 2014 — Oct 2016",
       duration: "2 yrs",
       company: "Four Clover Realty",
@@ -340,12 +346,12 @@ export const PROFILE = {
       tag: "Current Build · AI Prototyping",
       domains: ["AI & Agentic SDLC", "0→1 & Growth"],
       summary:
-        "Designed to turn a business problem into a working, checked prototype, for people who aren't engineers. In progress.",
+        "Designed to turn a business problem into a working, checked prototype, for people who aren't engineers.",
       stack: ["Builder + Validator Agents", "Acceptance Criteria", "Superpowers"],
       drawer: {
         subtitle: "Designed to turn a business problem into a working, checked prototype",
         context:
-          "For people who aren't engineers. In progress.",
+          "For people who aren't engineers.",
         tracks: [
           {
             title: "Product Decisions",
